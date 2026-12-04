@@ -64,13 +64,53 @@ class Result:
 
 
 def _reconstruct(table, goal):
-    # TODO: walk parents from goal back to the start, return the path list
-    raise NotImplementedError
+    path = []
+    state = goal
+    while state is not None:
+        parent, move = table.get(state)
+        path.append((state, move))
+        state = parent
+    path.reverse()
+    return path
 
 
 def bfs(start):
-    # TODO: see the steps in the docstring at the top of this file
-    raise NotImplementedError
+    t0 = time.perf_counter()
+    validate_board(start)
+
+    table = HashTable()
+    table.put(start, (None, None))
+
+    if is_solved(start):
+        return Result([(start, None)], 0, 1, time.perf_counter() - t0)
+
+    queue = CircularQueue()
+    queue.enqueue(start)
+    expanded = 0
+    discovered = 1
+
+    while not queue.is_empty():
+        current = queue.dequeue()
+        expanded += 1
+
+        for next_state, move in neighbors(current):
+            # Every stored value is a (parent, move) tuple, so None indicates
+            # that this state has not yet been discovered.
+            if table.get(next_state) is None:
+                table.put(next_state, (current, move))
+                discovered += 1
+
+                if is_solved(next_state):
+                    return Result(
+                        _reconstruct(table, next_state),
+                        expanded,
+                        discovered,
+                        time.perf_counter() - t0,
+                    )
+
+                queue.enqueue(next_state)
+
+    return Result(None, expanded, discovered, time.perf_counter() - t0)
 
 
 def solve(start, method="bfs"):
