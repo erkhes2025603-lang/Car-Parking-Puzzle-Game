@@ -37,27 +37,66 @@ class HashTable:
 
     def load_factor(self):
         # TODO: return size / capacity
-        raise NotImplementedError
+        return self.size / self.capacity
 
     def _index(self, key):
         # TODO: hash the string and return a slot number 0..capacity-1
-        raise NotImplementedError
+        h = 0
+        for ch in key:
+            h = h * 31 + ord(ch)
+        return h % self.capacity
+
+    
 
     def put(self, key, value):
         # TODO: if key already exists, overwrite its value.
         #       otherwise append [key, value] to its bucket, size += 1,
         #       and resize if the load factor is now too high.
-        raise NotImplementedError
+        index = self._index(key)
+        if self.buckets[index] is None:
+            self.buckets[index] = []
+            self.buckets[index].append([key, value])
+            self.size += 1
+        else:
+            for pair in self.buckets[index]:
+                if pair[0] == key:
+                    pair[1] = value
+                    return
+            self.buckets[index].append([key, value])
+            self.size += 1
+        if self.load_factor() > self.max_load:
+            self._resize(self.capacity * 2)
 
     def get(self, key, default=None):
         # TODO: return the value for key, or `default` if it is not there.
-        raise NotImplementedError
+        index = self._index(key)
+        if self.buckets[index] is None:
+            return default
+        for pair in self.buckets[index]:
+            if pair[0] == key:
+                return pair[1]
+        return default
 
     def contains(self, key):
         # TODO: True if key is in the table, else False.
-        raise NotImplementedError
+        index = self._index(key)
+        if self.buckets[index] is None:
+            return False
+        for pair in self.buckets[index]:
+            if pair[0] == key:
+                return True
+        return False
+    
 
     def _resize(self, new_capacity):
         # TODO: make a new bucket list and re-insert every existing pair.
         #       (indexes change because capacity changed!)
-        raise NotImplementedError
+        old_buckets = self.buckets
+        self.capacity = new_capacity
+        self.buckets = [None] * new_capacity
+        self.size = 0
+        for bucket in old_buckets:
+            if bucket is not None:
+                for pair in bucket:
+                    self.put(pair[0], pair[1])
+                    

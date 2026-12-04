@@ -34,24 +34,44 @@ class CircularQueue:
 
     def __len__(self):
         # TODO: number of items currently stored (hint: use % capacity)
-        raise NotImplementedError
+        return (self.tail - self.head) % self.capacity
+    
 
     def is_empty(self):
         # TODO
-        raise NotImplementedError
-
-    def is_full(self):
-        # TODO
-        raise NotImplementedError
+        if self.head == self.tail:
+            return True
+        else:
+            return False
 
     def enqueue(self, item):
         # TODO: handle full (grow or overflow), write at tail, move tail
-        raise NotImplementedError
+        if self.tail == self.head - 1:
+            if self.auto_grow:
+                self._grow()
+            else:
+                print("Queue is full")
+                raise OverflowError("queue overflow")
+        self.data[self.tail] = item
+        self.tail = (self.tail + 1) % self.capacity
 
     def dequeue(self):
         # TODO: handle empty (underflow), read at head, move head
-        raise NotImplementedError
+        if self.is_empty():
+            print("Queue is empty")
+            raise IndexError("queue underflow")
+        item = self.data[self.head]
+        self.head = (self.head + 1) % self.capacity
+        return item
 
     def _grow(self):
         # TODO: double capacity, copy items in order, reset head to 0
+        new_capacity = self.capacity * 2
+        new_data = [None] * new_capacity
+        for i in range(len(self)):
+            new_data[i] = self.data[(self.head + i) % self.capacity]
+        self.data = new_data
+        self.head = 0
+        self.tail = len(self)
+        self.capacity = new_capacity
         raise NotImplementedError
