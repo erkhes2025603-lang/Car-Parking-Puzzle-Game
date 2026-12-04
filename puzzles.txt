@@ -1,0 +1,36 @@
+# Rush Hour puzzles. '.' = empty, A = red car (exits on the right), other letters = vehicles.
+# Format: "name:" line, then 6 rows of 6 characters.
+
+name: Easy
+......
+...B..
+AA.B..
+...B..
+......
+......
+
+name: Medium
+......
+III.H.
+AAG.HD
+..G.HD
+FCC..E
+F.BB.E
+
+# Edge case: red car already at the exit (0 moves).
+name: Already solved
+..B...
+..B...
+....AA
+.CC...
+......
+......
+
+# Edge case: column 3 is blocked by two trucks that can never move.
+name: Unsolvable
+...B..
+...B..
+AA.B..
+...C..
+...C..
+...C..
