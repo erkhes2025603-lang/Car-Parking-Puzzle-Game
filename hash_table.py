@@ -68,7 +68,7 @@ class HashTable:
             self._resize(self.capacity * 2)
 
     def get(self, key, default=None):
-        # TODO: return the value for key, or `default` if it is not there.
+
         index = self._index(key)
         if self.buckets[index] is None:
             return default
@@ -78,7 +78,6 @@ class HashTable:
         return default
 
     def contains(self, key):
-        # TODO: True if key is in the table, else False.
         index = self._index(key)
         if self.buckets[index] is None:
             return False
@@ -89,7 +88,7 @@ class HashTable:
     
 
     def _resize(self, new_capacity):
-        # TODO: make a new bucket list and re-insert every existing pair.
+        #make a new bucket list and re-insert every existing pair.
         #       (indexes change because capacity changed!)
         old_buckets = self.buckets
         self.capacity = new_capacity
@@ -99,4 +98,4 @@ class HashTable:
             if bucket is not None:
                 for pair in bucket:
                     self.put(pair[0], pair[1])
-                    
+

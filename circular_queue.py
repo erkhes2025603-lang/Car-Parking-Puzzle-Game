@@ -1,5 +1,4 @@
-"""YOUR PART: a circular queue (array-based), written from scratch.
-
+"""
 BFS uses it as the frontier: states go in at the tail, come out at the head.
 
 Idea: keep a fixed-size list `data`, plus two indexes.
@@ -53,7 +52,6 @@ class CircularQueue:
     def enqueue(self, item):
         # TODO: handle full (grow or overflow), write at tail, move tail
         if self.is_full():
-            print("Queue is full")
             if self.auto_grow:
                 self._grow()
             else:
@@ -66,21 +64,18 @@ class CircularQueue:
     def dequeue(self):
         # TODO: handle empty (underflow), read at head, move head
         if self.is_empty():
-            print("Queue is empty")
             raise IndexError("queue underflow")
         item = self.data[self.head]
         self.head = (self.head + 1) % self.capacity
         return item
 
     def _grow(self):
-        # TODO: double capacity, copy items in order, reset head to 0
-        self.tail = len(self)
+        size = len(self)                  # 1. measure using OLD head/tail/capacity
         new_capacity = self.capacity * 2
         new_data = [None] * new_capacity
-        for i in range(len(self)):
+        for i in range(size):             # 2. copy using OLD capacity
             new_data[i] = self.data[(self.head + i) % self.capacity]
-        self.data = new_data
-        self.head = 0
-        self.tail = len(self)
+        self.data = new_data              # 3. only now update the fields
         self.capacity = new_capacity
-        
+        self.head = 0
+        self.tail = size                  # not len(self)
