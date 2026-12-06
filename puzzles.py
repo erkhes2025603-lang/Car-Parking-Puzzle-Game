@@ -1,7 +1,5 @@
 """Load puzzles from puzzles.txt.
-
-File format: a line "name: <title>" followed by 6 rows of 6 characters.
-Lines starting with # and blank lines are ignored.
+lines with # or blank are ignored
 """
 
 import os

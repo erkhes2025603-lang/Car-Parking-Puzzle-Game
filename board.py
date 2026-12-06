@@ -83,7 +83,6 @@ def _slide(state, r, c, length, horizontal, step):
 
 def neighbors(state):
     """All legal one-cell moves from this state: list of (new_state, (letter, dir)).
-
     dir is one of 'L', 'R', 'U', 'D'. Each move slides one vehicle one cell.
     """
     result = []

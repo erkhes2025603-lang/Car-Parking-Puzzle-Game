@@ -1,23 +1,17 @@
 """
 BFS uses it as the frontier: states go in at the tail, come out at the head.
-
-Idea: keep a fixed-size list `data`, plus two indexes.
+Idea: keep a fixed-size list `data`, plus two indexes
   head = where the next dequeue reads
   tail = where the next enqueue writes
-Both wrap around with  % capacity.
-
+Both wrap around with  % capacity
   empty:  head == tail
-  full:   (tail + 1) % capacity == head      <- so capacity n holds at most
-                                                n - 1 items (this matches the
-                                                note in the project topic list)
+  full:   (tail + 1) % capacity == head      <- so capacity n holds at most n - 1 items
 
-If the queue is full: raise OverflowError("queue overflow") when
-auto_grow is False. When auto_grow is True (BFS uses this), double the
-capacity and copy the items over in order, starting from head.
+If the queue is full: double the capacity and copy the items over in order, starting from head.
 
 If the queue is empty: dequeue raises IndexError("queue underflow").
 
-Big-O for the slides: enqueue and dequeue are O(1) (a grow is O(n) but rare).
+Big-O for these operations: enqueue and dequeue are O(1) (a grow is O(n) but rare).
 
 Run the tests with:  python3 -m unittest test_rushhour.TestCircularQueue
 """
@@ -32,12 +26,12 @@ class CircularQueue:
         self.tail = 0
 
     def __len__(self):
-        # TODO: number of items currently stored (hint: use % capacity)
+        #number of items currently stored
         return (self.tail - self.head) % self.capacity
     
 
     def is_empty(self):
-        # TODO
+        
         if self.head == self.tail:
             return True
         else:
@@ -50,7 +44,6 @@ class CircularQueue:
             return False
 
     def enqueue(self, item):
-        # TODO: handle full (grow or overflow), write at tail, move tail
         if self.is_full():
             if self.auto_grow:
                 self._grow()
@@ -62,7 +55,6 @@ class CircularQueue:
 
 
     def dequeue(self):
-        # TODO: handle empty (underflow), read at head, move head
         if self.is_empty():
             raise IndexError("queue underflow")
         item = self.data[self.head]
@@ -70,12 +62,12 @@ class CircularQueue:
         return item
 
     def _grow(self):
-        size = len(self)                  # 1. measure using OLD head/tail/capacity
+        size = len(self)                  #1. measure using OLD head/tail/capacity
         new_capacity = self.capacity * 2
         new_data = [None] * new_capacity
-        for i in range(size):             # 2. copy using OLD capacity
+        for i in range(size):             #2. copy using OLD capacity
             new_data[i] = self.data[(self.head + i) % self.capacity]
-        self.data = new_data              # 3. only now update the fields
+        self.data = new_data              #3. only now update the fields
         self.capacity = new_capacity
         self.head = 0
-        self.tail = size                  # not len(self)
+        self.tail = size                  #not len(self)

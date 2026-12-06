@@ -1,5 +1,4 @@
-"""YOUR PART: a hash table written from scratch (no dict, no set).
-
+"""
 Keys are strings (board states, 36 characters). We use it in BFS as the
 "visited" table: state -> (parent_state, move).
 
@@ -7,7 +6,7 @@ Plan (separate chaining):
   - self.buckets is a list of `capacity` slots; each slot is None or a list
     of [key, value] pairs. Two different keys that land in the same slot just
     share that list (that is a "collision").
-  - hash function: turn the string into a number, e.g.
+  - hash function: turn the string into a number
         h = 0
         for ch in key:
             h = h * 31 + ord(ch)
@@ -15,12 +14,11 @@ Plan (separate chaining):
   - when size / capacity gets bigger than max_load, double the capacity and
     re-insert every pair (a "resize"), so chains stay short.
 
-Big-O to put in the slides: put/get/contains are O(1) on average,
+Pput/get/contains are O(1) on average,
 O(n) worst case (everything in one chain). Resize is O(n) but rare.
 
 Run the tests with:  python3 -m unittest test_rushhour.TestHashTable
 """
-
 
 class HashTable:
     def __init__(self, capacity=64, max_load=0.75):
@@ -49,9 +47,7 @@ class HashTable:
     
 
     def put(self, key, value):
-        # TODO: if key already exists, overwrite its value.
-        #       otherwise append [key, value] to its bucket, size += 1,
-        #       and resize if the load factor is now too high.
+
         index = self._index(key)
         if self.buckets[index] is None:
             self.buckets[index] = []
