@@ -31,13 +31,13 @@ class CircularQueue:
     
 
     def is_empty(self):
-        
+
         if self.head == self.tail:
             return True
         else:
             return False
     def is_full(self):
-        # TODO
+    
         if (self.tail + 1) % self.capacity == self.head:
             return True
         else:

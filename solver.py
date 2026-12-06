@@ -1,34 +1,28 @@
-"""YOUR PART: breadth-first search for Rush Hour.
+"""Breadth-first search for Rush Hour.
 
 Idea: every board layout (a 36-character string) is a node. neighbors(state)
 from board.py gives every board you can reach by sliding one vehicle one cell.
 BFS explores boards in order of "number of moves so far", so the first time it
 reaches a solved board, that is the fewest-move solution.
 
-Steps for bfs(start):
-  1. validate_board(start)  (already imported, raises ValueError on bad boards)
-  2. table = HashTable();  table.put(start, (None, None))
-        table maps each seen state -> (parent state, move that got here)
-  3. if the start is already solved, return a Result with path [(start, None)]
-  4. queue = CircularQueue();  queue.enqueue(start)
-  5. loop while the queue is not empty:
-        current = queue.dequeue()
-        for next_state, move in neighbors(current):
-            if the table does not contain next_state:
-                table.put(next_state, (current, move))
-                if is_solved(next_state): build the path and return it
-                queue.enqueue(next_state)
-  6. queue ran out without finding a solution -> unsolvable:
-        return Result(None, ...)
+How bfs(start) works:
+  1. validate_board(start) checks the board is legal.
+  2. table = HashTable() maps each seen state -> (parent state, move that got here).
+  3. If the start is already solved, return a path of just [(start, None)].
+  4. queue = CircularQueue() holds the boards waiting to be checked.
+  5. While the queue is not empty: dequeue a board, try every move from it,
+     store each new board with its parent, return the path if it is solved,
+     otherwise enqueue it.
+  6. If the queue runs out, the puzzle is unsolvable: return Result(None, ...).
 
-Building the path (_reconstruct): start at the goal state, look up its
-parent in the table, repeat until the parent is None, then reverse the list.
-Each entry is (state, move); the first entry has move None.
+Building the path (_reconstruct): start at the goal state, follow each parent
+back until the parent is None, then reverse the list. Each entry is
+(state, move); the first entry has move None.
 
-Big-O for the slides: O(N + E) where N = reachable boards and E = moves
-between them (each board has at most ~12 moves, so basically O(N)).
+Complexity: O(N + E), where N = reachable boards and E = moves between them.
+Each car can move at most 2 ways, so E grows like N, which makes it basically O(N).
 
-Run the tests with:  python3 -m unittest test_rushhour.TestSolver
+Run the tests with:  python -m unittest test_rushhour.TestSolver
 """
 
 import time
