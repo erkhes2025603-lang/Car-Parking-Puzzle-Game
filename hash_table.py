@@ -26,7 +26,6 @@ class HashTable:
         self.max_load = max_load
         self.buckets = [None] * capacity
         self.size = 0
-        # For the empirical check later: count key comparisons.
         self.probes = 0
         self.lookups = 0
 
@@ -34,11 +33,9 @@ class HashTable:
         return self.size
 
     def load_factor(self):
-        # TODO: return size / capacity
         return self.size / self.capacity
 
     def _index(self, key):
-        # TODO: hash the string and return a slot number 0..capacity-1
         h = 0
         for ch in key:
             h = h * 31 + ord(ch)
@@ -84,7 +81,7 @@ class HashTable:
     
 
     def _resize(self, new_capacity):
-        #make a new bucket list and re-insert every existing pair.
+        #makes a new bucket list and re-insert every existing pair.
         #       (indexes change because capacity changed!)
         old_buckets = self.buckets
         self.capacity = new_capacity

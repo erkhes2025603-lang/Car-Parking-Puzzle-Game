@@ -12,7 +12,7 @@ EXIT_COL = SIZE - 1
 
 
 def parse_board(text):
-    """Turn 6 lines of 6 characters into a 36-character state string."""
+    #Turn 6 lines of 6 characters into a 36-character state string.
     rows = [line.strip() for line in text.strip().splitlines() if line.strip()]
     if len(rows) != SIZE or any(len(r) != SIZE for r in rows):
         raise ValueError("board must be 6 rows of 6 characters")
@@ -27,7 +27,6 @@ def format_board(state):
 
 def find_vehicles(state):
     """List every vehicle as (letter, horizontal, row, col, length).
-
     (row, col) is the top-left cell of the vehicle. Uses plain lists
     indexed by letter instead of a dict.
     """
@@ -51,7 +50,7 @@ def find_vehicles(state):
 
 
 def validate_board(state):
-    """Raise ValueError unless the board is a legal Rush Hour layout."""
+    #Raise ValueError unless the board is a legal Rush Hour layout
     if len(state) != SIZE * SIZE:
         raise ValueError("state must have 36 characters")
     if RED not in state:
@@ -69,7 +68,7 @@ def validate_board(state):
 
 
 def _slide(state, r, c, length, horizontal, step):
-    """Return the state after moving one vehicle one cell (step = -1 or +1)."""
+    #Return the state after moving one vehicle one cell (step = -1 or +1)
     cells = list(state)
     letter = state[r * SIZE + c]
     dr, dc = (0, 1) if horizontal else (1, 0)
@@ -82,9 +81,8 @@ def _slide(state, r, c, length, horizontal, step):
 
 
 def neighbors(state):
-    """All legal one-cell moves from this state: list of (new_state, (letter, dir)).
-    dir is one of 'L', 'R', 'U', 'D'. Each move slides one vehicle one cell.
-    """
+    #All legal one-cell moves from this state: list of (new_state, (letter, dir)).
+    #dir is one of 'L', 'R', 'U', 'D'. Each move slides one vehicle one cell.
     result = []
     for letter, horizontal, r, c, length in find_vehicles(state):
         if horizontal:
@@ -101,20 +99,7 @@ def neighbors(state):
 
 
 def is_solved(state):
-    """The puzzle is solved when the red car touches the right edge."""
+    #The puzzle is solved when the red car touches the right edge of the board
     return state.rfind(RED) % SIZE == EXIT_COL
 
 
-def heuristic(state):
-    """Lower bound on moves left: red's distance to the exit plus one move
-    for each distinct vehicle sitting in red's way (admissible for A*)."""
-    last = state.rfind(RED)
-    row, col = last // SIZE, last % SIZE
-    blockers = 0
-    seen = []
-    for cc in range(col + 1, SIZE):
-        ch = state[row * SIZE + cc]
-        if ch != EMPTY and ch not in seen:
-            seen.append(ch)
-            blockers += 1
-    return (EXIT_COL - col) + blockers
