@@ -26,7 +26,7 @@ In the window:
 - **Hint** shows the best next move from the current board.
 - Play by hand: click a vehicle, then slide it with the arrow keys. When you solve it, the program tells you how your move count compares with the best possible.
 - **Run all puzzles** prints a results table for every puzzle.
-- The stats panel shows boards discovered, boards expanded, time, and the hash table size, capacity, load factor and peak queue length.
+- The stats panel shows the solution length, boards discovered, boards expanded and time.
 
 ## How it works
 
